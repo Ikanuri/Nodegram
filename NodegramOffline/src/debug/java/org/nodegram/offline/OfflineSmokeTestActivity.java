@@ -27,6 +27,7 @@ public class OfflineSmokeTestActivity extends Activity
 		implements OfflineChat.Listener {
 
 	private TextView output, myCode, chatView;
+	private ScrollView logScroll;
 	private EditText remoteCode, message;
 	private Button run;
 	private final StringBuilder log = new StringBuilder();
@@ -68,8 +69,10 @@ public class OfflineSmokeTestActivity extends Activity
 		output.setTextIsSelectable(true);
 		output.setText("Belum dijalankan.");
 		ScrollView scroll = new ScrollView(this);
+		logScroll = scroll;
 		scroll.addView(output);
-		root.addView(scroll);
+		root.addView(scroll, new LinearLayout.LayoutParams(
+				LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
 		setContentView(root);
 
 		run.setOnClickListener(v -> runTest());
@@ -187,7 +190,11 @@ public class OfflineSmokeTestActivity extends Activity
 		synchronized (log) {
 			all = log.toString();
 		}
-		runOnUiThread(() -> output.setText(all));
+		runOnUiThread(() -> {
+			output.setText(all);
+			logScroll.post(() -> logScroll.fullScroll(
+					android.view.View.FOCUS_DOWN));
+		});
 	}
 
 	@Override
