@@ -308,6 +308,9 @@ public class ApplicationLoader extends Application {
         // AndroidUtilities must be initialized before FileLog
         final String helloWorld = AndroidUtilities.getHelloWorld();
 
+        // Optional offline engine (Nodegram); no-op when it is not in the build.
+        OfflineBridge.tryInstall(this);
+
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d(helloWorld);
             FileLog.d("app start time = " + (startTime = SystemClock.elapsedRealtime()));

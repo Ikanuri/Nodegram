@@ -103,6 +103,22 @@ public final class OfflineEngine {
 		}
 	}
 
+	private boolean started;
+
+	/**
+	 * Starts the offline services once (prototype: reuses the smoke test, which
+	 * creates or opens the test account). Blocks; call from a background thread.
+	 */
+	public synchronized boolean ensureStarted() {
+		if (started) return true;
+		String r = runSmokeTest();
+		started = r.contains("HASIL: LULUS");
+		if (started) {
+			chat().enableTransports();
+		}
+		return started;
+	}
+
 	/** Chat helper for the two-phone test. Call after the smoke test passed. */
 	public synchronized OfflineChat chat() {
 		if (chat == null) chat = new OfflineChat(component);

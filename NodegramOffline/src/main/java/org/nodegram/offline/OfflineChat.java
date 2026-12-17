@@ -62,6 +62,38 @@ public final class OfflineChat implements EventListener {
 
 	private final OfflineComponent c;
 	private volatile Listener listener;
+	private volatile ContactHook hook;
+
+	/** Called when messages of a contact changed (prototype bridge to Telegram UI). */
+	public interface ContactHook {
+		void onContactMessages(ContactId c);
+	}
+
+	public void setContactHook(ContactHook h) {
+		hook = h;
+	}
+
+	/** Turns on LAN and Bluetooth so the phone can reach contacts. */
+	public void enableTransports() {
+		c.pluginManager().setPluginEnabled(LanTcpConstants.ID, true);
+		c.pluginManager().setPluginEnabled(BluetoothConstants.ID, true);
+	}
+
+	public java.util.List<org.briarproject.briar.api.conversation.ConversationMessageHeader>
+	headers(ContactId id) throws Exception {
+		java.util.List<ConversationMessageHeader> l = new ArrayList<>(
+				c.conversationManager().getMessageHeaders(id));
+		l.sort((a, b) -> Long.compare(a.getTimestamp(), b.getTimestamp()));
+		return l;
+	}
+
+	public String textOf(ConversationMessageHeader h) throws Exception {
+		return c.messagingManager().getMessageText(h.getId());
+	}
+
+	public java.util.List<Contact> contacts() throws Exception {
+		return new ArrayList<>(c.contactManager().getContacts());
+	}
 	private volatile KeyAgreementTask task;
 	private volatile boolean gotRemote;
 
@@ -135,6 +167,8 @@ public final class OfflineChat implements EventListener {
 		c.messagingManager().addLocalMessage(m);
 		log("Pesan dimasukkan ke antrean kirim: " + text);
 		changed();
+		ContactHook h = hook;
+		if (h != null) h.onContactMessages(id);
 	}
 
 	/** Returns the conversation as printable lines. */
@@ -203,6 +237,10 @@ public final class OfflineChat implements EventListener {
 		} else if (e instanceof PrivateMessageReceivedEvent) {
 			log("PESAN MASUK dari kontak");
 			changed();
+			ContactHook h = hook;
+			if (h != null) {
+				h.onContactMessages(((PrivateMessageReceivedEvent) e).getContactId());
+			}
 		}
 	}
 
@@ -234,6 +272,12 @@ public final class OfflineChat implements EventListener {
 						&& !mine.get(BluetoothConstants.PROP_ADDRESS)
 						.isEmpty()).append('\n');
 		return sb.toString();
+	}
+
+	/** Tries to reach a contact now, unless it is connected already. */
+	public void connectIfNeeded(ContactId id) {
+		if (c.connectionRegistry().isConnected(id)) return;
+		connectNow();
 	}
 
 	/** Forces an immediate attempt to reach contacts. */

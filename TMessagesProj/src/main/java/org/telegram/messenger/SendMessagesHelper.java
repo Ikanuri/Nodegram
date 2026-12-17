@@ -4439,6 +4439,11 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
     public void sendMessage(SendMessageParams sendMessageParams) {
+        // Nodegram: offline path (prototype). Plain text only.
+        if (sendMessageParams.message != null
+                && OfflineBridge.interceptSend(currentAccount, sendMessageParams.peer, sendMessageParams.message)) {
+            return;
+        }
         final SendMessageChatArguments sendMessageChatArguments = sendMessageParams.sendMessageChatArguments != null ?
                 sendMessageParams.sendMessageChatArguments : SendMessageChatArguments.EMPTY;
         String message = sendMessageParams.message;

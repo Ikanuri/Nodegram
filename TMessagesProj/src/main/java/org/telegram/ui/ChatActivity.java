@@ -180,6 +180,7 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.SendMessageChatArguments;
 import org.telegram.messenger.MessageObject;
+import org.telegram.messenger.OfflineBridge;
 import org.telegram.messenger.MessagePreviewParams;
 import org.telegram.messenger.MessageSuggestionParams;
 import org.telegram.messenger.MessagesController;
@@ -31341,6 +31342,11 @@ public class ChatActivity extends BaseFragment implements
 
     @Override
     public void onResume() {
+        // Nodegram (prototype): show offline messages of a linked contact in this chat.
+        if (dialog_id > 0 && chatMode == 0 && OfflineBridge.isLinked(dialog_id)) {
+            final long offlineDialog = dialog_id;
+            AndroidUtilities.runOnUIThread(() -> OfflineBridge.postHistory(currentAccount, offlineDialog), 1500);
+        }
         super.onResume();
         checkShowBlur(false);
         activityResumeTime = System.currentTimeMillis();

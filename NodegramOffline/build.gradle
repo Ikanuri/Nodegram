@@ -25,4 +25,6 @@ dependencies {
     annotationProcessor "com.google.dagger:dagger-compiler:$dagger_version"
     compileOnly 'javax.annotation:jsr250-api:1.0'
     implementation 'androidx.annotation:annotation:1.11.0'
+    // Telegram UI bridge (prototype): only the OfflineBridge interface is used.
+    compileOnly project(':TMessagesProj')
 }
