@@ -1,0 +1,28 @@
+// Nodegram offline layer: wires Briar (bramble/briar-core) into the app.
+// Only part of the build when TMessagesProj_Modules/briar is present (see settings.gradle).
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'org.nodegram.offline'
+    compileSdk 37
+    defaultConfig {
+        minSdk 23
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    api project(':bramble-api')
+    api project(':bramble-core')
+    api project(':bramble-android')
+    api project(':briar-api')
+    api project(':briar-core')
+    implementation "com.google.dagger:dagger:$dagger_version"
+    implementation "com.squareup.okhttp3:okhttp:$okhttp_version"
+    annotationProcessor "com.google.dagger:dagger-compiler:$dagger_version"
+    compileOnly 'javax.annotation:jsr250-api:1.0'
+    implementation 'androidx.annotation:annotation:1.11.0'
+}

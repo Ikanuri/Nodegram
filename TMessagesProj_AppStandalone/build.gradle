@@ -26,8 +26,7 @@ dependencies {
 // Briar offline modules are optional (see settings.gradle).
 if (rootProject.findProject(':briar-core') != null) {
     dependencies {
-        implementation project(':briar-core')
-        implementation project(':bramble-android')
+        implementation project(':NodegramOffline')
     }
 }
 
