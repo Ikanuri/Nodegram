@@ -15,6 +15,16 @@ include ':TMessagesProj_AppStandalone'
 include ':TMessagesProj_AppTests'
 // Third-party modules, kept in TMessagesProj_Modules (media3 is an included build there, below).
 include ':TMessagesProj_Modules:webrtc'
+// Briar (offline transport and sync). Optional: only included when its checkout exists at
+// TMessagesProj_Modules/briar (e.g. a git clone of https://github.com/briar/briar), so the
+// build keeps working without it.
+if (file('TMessagesProj_Modules/briar/briar-core').exists()) {
+    ['bramble-api', 'bramble-core', 'bramble-android', 'briar-api', 'briar-core'].each { m ->
+        include ":${m}"
+        project(":${m}").projectDir = file("TMessagesProj_Modules/briar/${m}")
+    }
+}
+
 include ':TMessagesProj_Modules:jlatexmath'
 project(':TMessagesProj_Modules:jlatexmath').projectDir = file('TMessagesProj_Modules/jlatexmath/jlatexmath')
 

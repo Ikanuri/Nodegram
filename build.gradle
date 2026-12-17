@@ -4,6 +4,7 @@ buildscript {
         mavenCentral()
         google()
         maven { url 'https://developer.huawei.com/repo/' }
+        maven { url 'https://plugins.gradle.org/m2/' }
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:9.5.2'
@@ -11,6 +12,21 @@ buildscript {
         classpath 'com.huawei.agconnect:agcp:1.9.6.301'
         classpath 'com.google.firebase:firebase-crashlytics-gradle:3.0.8'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.10"
+        classpath 'ru.vyarus:gradle-animalsniffer-plugin:2.0.1'
+    }
+    // Versions used by the Briar modules (TMessagesProj_Modules/briar).
+    ext {
+        dagger_version = "2.60.1"
+        okhttp_version = "4.12.0"
+        jackson_version = "2.13.5"
+        tor_version = "0.4.9.15"
+        lyrebird_version = "0.6.2"
+        jsoup_version = '1.15.3'
+        bouncy_castle_version = '1.82'
+        junit_version = "4.13.2"
+        jmock_version = '2.13.1'
+        mockwebserver_version = '4.12.0'
+        onionwrapper_version = '0.1.7'
     }
 }
 repositories {

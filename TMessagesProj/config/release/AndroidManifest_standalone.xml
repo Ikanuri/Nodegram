@@ -38,11 +38,12 @@
         android:roundIcon="@mipmap/ic_launcher_sa"
         android:label="@string/AppName"
         android:theme="@style/Theme.TMessages.Start"
+        android:allowBackup="true"
         android:hardwareAccelerated="true"
         android:largeHeap="true"
         android:supportsRtl="false"
         android:requestLegacyExternalStorage="true"
-        tools:replace="android:supportsRtl">
+        tools:replace="android:supportsRtl,android:label,android:allowBackup">
 
         <activity-alias
             android:enabled="false"
