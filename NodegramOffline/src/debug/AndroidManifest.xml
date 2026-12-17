@@ -5,6 +5,7 @@
         <activity
             android:name="org.nodegram.offline.OfflineSmokeTestActivity"
             android:label="Nodegram Offline Test"
+            android:icon="@android:drawable/ic_menu_manage"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
