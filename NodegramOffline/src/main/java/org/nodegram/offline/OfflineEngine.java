@@ -30,6 +30,7 @@ public final class OfflineEngine {
 
 	private final Application app;
 	private final OfflineComponent component;
+	private OfflineChat chat;
 
 	public static synchronized OfflineEngine get(Application app) {
 		if (instance == null) instance = new OfflineEngine(app);
@@ -100,6 +101,12 @@ public final class OfflineEngine {
 			r.append("\nPENGECUALIAN: ").append(e).append('\n');
 			return finish(r, false);
 		}
+	}
+
+	/** Chat helper for the two-phone test. Call after the smoke test passed. */
+	public synchronized OfflineChat chat() {
+		if (chat == null) chat = new OfflineChat(component);
+		return chat;
 	}
 
 	public void stop() {

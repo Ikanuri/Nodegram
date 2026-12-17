@@ -15,6 +15,20 @@ import org.briarproject.briar.BriarCoreEagerSingletons;
 import org.briarproject.briar.BriarCoreModule;
 import org.briarproject.briar.api.messaging.MessagingManager;
 
+import org.briarproject.bramble.api.connection.ConnectionManager;
+import org.briarproject.bramble.api.contact.ContactExchangeManager;
+import org.briarproject.bramble.api.event.EventBus;
+import org.briarproject.bramble.api.keyagreement.KeyAgreementTask;
+import org.briarproject.bramble.api.keyagreement.PayloadEncoder;
+import org.briarproject.bramble.api.keyagreement.PayloadParser;
+import org.briarproject.bramble.api.lifecycle.IoExecutor;
+import org.briarproject.bramble.api.plugin.PluginManager;
+import org.briarproject.briar.api.conversation.ConversationManager;
+import org.briarproject.briar.api.messaging.PrivateMessageFactory;
+
+import java.util.concurrent.Executor;
+
+import javax.inject.Provider;
 import javax.inject.Singleton;
 
 import dagger.Component;
@@ -41,4 +55,25 @@ interface OfflineComponent extends BrambleCoreEagerSingletons,
 	ContactManager contactManager();
 
 	MessagingManager messagingManager();
+
+	Provider<KeyAgreementTask> keyAgreementTaskProvider();
+
+	PayloadEncoder payloadEncoder();
+
+	PayloadParser payloadParser();
+
+	ContactExchangeManager contactExchangeManager();
+
+	ConnectionManager connectionManager();
+
+	EventBus eventBus();
+
+	PluginManager pluginManager();
+
+	PrivateMessageFactory privateMessageFactory();
+
+	ConversationManager conversationManager();
+
+	@IoExecutor
+	Executor ioExecutor();
 }
