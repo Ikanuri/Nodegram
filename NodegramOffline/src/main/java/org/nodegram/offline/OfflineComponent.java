@@ -26,6 +26,9 @@ import org.briarproject.bramble.api.plugin.PluginManager;
 import org.briarproject.briar.api.conversation.ConversationManager;
 import org.briarproject.briar.api.messaging.PrivateMessageFactory;
 
+import org.briarproject.bramble.api.connection.ConnectionRegistry;
+import org.briarproject.bramble.api.properties.TransportPropertyManager;
+
 import java.util.concurrent.Executor;
 
 import javax.inject.Provider;
@@ -73,6 +76,10 @@ interface OfflineComponent extends BrambleCoreEagerSingletons,
 	PrivateMessageFactory privateMessageFactory();
 
 	ConversationManager conversationManager();
+
+	ConnectionRegistry connectionRegistry();
+
+	TransportPropertyManager transportPropertyManager();
 
 	@IoExecutor
 	Executor ioExecutor();

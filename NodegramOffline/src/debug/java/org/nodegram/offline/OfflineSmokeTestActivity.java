@@ -37,7 +37,7 @@ public class OfflineSmokeTestActivity extends Activity
 		super.onCreate(b);
 		LinearLayout root = new LinearLayout(this);
 		root.setOrientation(LinearLayout.VERTICAL);
-		root.setPadding(24, 48, 24, 24);
+		root.setPadding(24, 48, 24, 160);
 
 		run = btn(root, "1. Jalankan uji Briar (wajib dulu)");
 		Button perms = btn(root, "2. Minta izin Bluetooth/lokasi");
@@ -58,6 +58,8 @@ public class OfflineSmokeTestActivity extends Activity
 		root.addView(message);
 		Button send = btn(root, "5. Kirim pesan ke kontak pertama");
 		Button refresh = btn(root, "Segarkan percakapan");
+		Button diag = btn(root, "Diagnosa sambungan");
+		Button now = btn(root, "Sambung ke kontak sekarang");
 		chatView = new TextView(this);
 		chatView.setText("Percakapan: (kosong)");
 		root.addView(chatView);
@@ -98,6 +100,10 @@ public class OfflineSmokeTestActivity extends Activity
 			});
 		});
 		refresh.setOnClickListener(v -> onDataChanged());
+		diag.setOnClickListener(v -> bg(() -> onLog("--- DIAGNOSA ---\n"
+				+ OfflineEngine.get(getApplication()).chat().diagnose())));
+		now.setOnClickListener(v -> bg(() ->
+				OfflineEngine.get(getApplication()).chat().connectNow()));
 	}
 
 	private Button btn(LinearLayout root, String t) {

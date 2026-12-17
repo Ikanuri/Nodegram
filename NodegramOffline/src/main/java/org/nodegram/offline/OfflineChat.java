@@ -22,7 +22,12 @@ import org.briarproject.bramble.api.plugin.BluetoothConstants;
 import org.briarproject.bramble.api.plugin.LanTcpConstants;
 import org.briarproject.bramble.api.plugin.Plugin;
 import org.briarproject.bramble.api.plugin.TransportId;
+import org.briarproject.bramble.api.plugin.event.ConnectionClosedEvent;
+import org.briarproject.bramble.api.plugin.event.ConnectionOpenedEvent;
+import org.briarproject.bramble.api.plugin.event.ContactConnectedEvent;
+import org.briarproject.bramble.api.plugin.event.ContactDisconnectedEvent;
 import org.briarproject.bramble.api.plugin.event.TransportStateEvent;
+import org.briarproject.bramble.api.properties.TransportProperties;
 import org.briarproject.bramble.api.plugin.duplex.DuplexTransportConnection;
 import org.briarproject.briar.api.conversation.ConversationMessageHeader;
 import org.briarproject.briar.api.messaging.PrivateMessage;
@@ -180,6 +185,18 @@ public final class OfflineChat implements EventListener {
 		} else if (e instanceof TransportStateEvent) {
 			TransportStateEvent t = (TransportStateEvent) e;
 			log("Transport " + t.getTransportId() + " -> " + t.getState());
+		} else if (e instanceof ContactConnectedEvent) {
+			log("TERSAMBUNG ke kontak "
+					+ ((ContactConnectedEvent) e).getContactId().getInt());
+		} else if (e instanceof ContactDisconnectedEvent) {
+			log("Sambungan ke kontak terputus");
+		} else if (e instanceof ConnectionOpenedEvent) {
+			ConnectionOpenedEvent o = (ConnectionOpenedEvent) e;
+			log("Koneksi dibuka: " + o.getTransportId()
+					+ (o.isIncoming() ? " (masuk)" : " (keluar)"));
+		} else if (e instanceof ConnectionClosedEvent) {
+			log("Koneksi ditutup: "
+					+ ((ConnectionClosedEvent) e).getTransportId());
 		} else if (e instanceof ContactAddedEvent) {
 			log("Kontak ditambahkan");
 			changed();
@@ -187,6 +204,43 @@ public final class OfflineChat implements EventListener {
 			log("PESAN MASUK dari kontak");
 			changed();
 		}
+	}
+
+	/** Diagnostics: transports, link to each contact, known addresses. */
+	public String diagnose() throws Exception {
+		StringBuilder sb = new StringBuilder();
+		sb.append("Wi-Fi LAN: ").append(state(LanTcpConstants.ID))
+				.append(", Bluetooth: ")
+				.append(state(BluetoothConstants.ID)).append('\n');
+		for (Contact ct : c.contactManager().getContacts()) {
+			sb.append("Kontak ").append(ct.getId().getInt())
+					.append(" tersambung sekarang: ")
+					.append(c.connectionRegistry()
+							.isConnected(ct.getId())).append('\n');
+			TransportProperties p = c.transportPropertyManager()
+					.getRemoteProperties(ct.getId(), BluetoothConstants.ID);
+			sb.append("  alamat Bluetooth lawan diketahui: ")
+					.append(p.containsKey(BluetoothConstants.PROP_ADDRESS)
+							&& !p.get(BluetoothConstants.PROP_ADDRESS)
+							.isEmpty())
+					.append(", uuid: ")
+					.append(p.containsKey(BluetoothConstants.PROP_UUID))
+					.append('\n');
+		}
+		TransportProperties mine = c.transportPropertyManager()
+				.getLocalProperties(BluetoothConstants.ID);
+		sb.append("Alamat Bluetooth saya diketahui: ")
+				.append(mine.containsKey(BluetoothConstants.PROP_ADDRESS)
+						&& !mine.get(BluetoothConstants.PROP_ADDRESS)
+						.isEmpty()).append('\n');
+		return sb.toString();
+	}
+
+	/** Forces an immediate attempt to reach contacts. */
+	public void connectNow() {
+		log("Menyambung ulang: transport dimatikan lalu dinyalakan...");
+		c.pluginManager().setPluginEnabled(BluetoothConstants.ID, false);
+		c.pluginManager().setPluginEnabled(BluetoothConstants.ID, true);
 	}
 
 	private void exchange(KeyAgreementResult r) {
