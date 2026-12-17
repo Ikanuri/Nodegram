@@ -113,10 +113,15 @@ android {
 
     flavorDimensions = ["minApi"]
 
+    // Optional: -PnodegramAbi=arm64-v8a packages a single ABI (smaller test APK).
+    def nodegramAbis = project.hasProperty('nodegramAbi')
+            ? [project.property('nodegramAbi')]
+            : ["armeabi-v7a", "arm64-v8a", "x86", "x86_64"]
+
     productFlavors {
         afat {
             ndk {
-                abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+                abiFilters(*nodegramAbis)
             }
             sourceSets.standalone {
                 manifest.srcFile '../TMessagesProj/config/release/AndroidManifest_standalone.xml'
