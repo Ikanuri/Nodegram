@@ -84,3 +84,6 @@
 [submodule "TMessagesProj/jni/mtproto-engine"]
 	path = TMessagesProj/jni/mtproto-engine
 	url = https://github.com/TelegramMessenger/mtproto-engine.git
+[submodule "TMessagesProj_Modules/briar"]
+	path = TMessagesProj_Modules/briar
+	url = https://github.com/briar/briar
